@@ -110,6 +110,9 @@ function resumo(pub) {
     salvoEm: pub.salvoEm || '',
     enviadoEm: pub.enviadoEm || '',
     arquivado: !!pub.arquivado,
+    // sistema dos cards (2: universais; 1: o anterior, arquivado como registro) e o código da publicação (v2)
+    sistema: pub.sistema || 1,
+    codigo: pub.globais?.codigo || '',
     // data escolhida à mão nas publicações antigas (o campo saiu do editor; serve só ao vínculo com o Instagram)
     dataPublicacao: pub.globais?.dataPublicacao || '',
     capa: typeof pub.capa === 'string' && pub.capa.length < 400000 ? pub.capa : '',
