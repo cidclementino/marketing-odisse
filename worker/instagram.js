@@ -364,7 +364,8 @@ async function extrasDoDia(ig, raiz, dia) {
  */
 async function coletarOnline(kv, ig, raiz, agora) {
   const online = (await kv.get('ig:online', 'json')) || {};
-  const ultimo = Object.keys(online).sort().at(-1);
+  // só as chaves de dia (AAAA-MM-DD): '_buscado' ordena depois dos números e virava a data NaN
+  const ultimo = Object.keys(online).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort().at(-1);
   if (ultimo && ultimo >= diaLocal(agora - 2 * DIA_MS) && online._buscado === diaLocal(agora)) return;
   if (ig.restantes() < 8) return;
   const desde = ultimo ? Math.max(Date.parse(ultimo) - 2 * DIA_MS, agora - 29 * DIA_MS) : agora - 29 * DIA_MS;
