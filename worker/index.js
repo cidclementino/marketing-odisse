@@ -292,7 +292,7 @@ async function concorrentes(request, env, usuario) {
 }
 
 // ---------------------------------------------------------------- Universo (Worker a Worker)
-// Início do Universo (Cid, 19/11). Ligação no universo-hub: [[services]] MARKETING → universo-odisse,
+// Início do Universo (Cid, 19/11). Ligação no universo-hub: [[services]] MARKETING → marketing-odisse,
 // entrypoint "Universo".
 export class Universo extends WorkerEntrypoint {
   async resumo(dia) { return universo.resumo(this.env, dia); }

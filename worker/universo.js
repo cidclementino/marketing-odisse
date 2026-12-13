@@ -9,7 +9,7 @@
 //
 // As regras são as mesmas do Calendário (assets/js/pagina-calendario.js › sincronizarPauta) e os encaixes
 // vêm de assets/js/grade.js, o mesmo código da página. Ligação no universo-hub: [[services]] MARKETING →
-// universo-odisse (este Worker), entrypoint "Universo".
+// marketing-odisse (este Worker), entrypoint "Universo".
 
 import { encaixesNaEstrategia, normalizar, plataformaDe, plataformaDaPauta, somarDiasG } from '../assets/js/grade.js';
 import { diaLocal } from './instagram.js';

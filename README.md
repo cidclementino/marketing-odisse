@@ -10,7 +10,7 @@ Universo); há uma cópia em `universo-odisse/marketing/assets/js/grade.js`: mud
 
 ## Worker (`worker/index.js`)
 
-Endereço: `https://universo-odisse.reservaprojectbasework.workers.dev`. Todas as rotas exigem a senha da equipe
+Endereço: `https://marketing-odisse.reservaprojectbasework.workers.dev`. Todas as rotas exigem a senha da equipe
 (`Authorization: Bearer <UNIVERSO_SENHA>`), menos o retorno do login do Meta.
 
 - **KV `UNIVERSO`** (id em `worker/wrangler.toml`):
@@ -38,6 +38,14 @@ Endereço: `https://universo-odisse.reservaprojectbasework.workers.dev`. Todas a
 
 Namespace KV `UNIVERSO` e, no GitHub, os secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` e
 `UNIVERSO_SENHA`. Conexão do Instagram: app do Meta `odisse_metricas` com login unificado, token de usuário do
-sistema sem expiração e o redirecionamento `https://universo-odisse.reservaprojectbasework.workers.dev/api/instagram/retorno`;
+sistema sem expiração e o redirecionamento `https://marketing-odisse.reservaprojectbasework.workers.dev/api/instagram/retorno`;
 na página Métricas, ID do app, chave secreta e ID da configuração, e *Entrar com o Instagram*. Token e chave ficam
 só no KV e nunca voltam pela API.
+
+## Nome do Worker
+
+Até dez/2026 o Worker se chamava `universo-odisse` (nome antigo, de quando as telas moravam aqui). Hoje é
+`marketing-odisse`. Ao trocar: (1) publicar este Worker; (2) publicar o `universo-hub` (ligação `MARKETING`) e as
+telas do Universo (`nuvem.js`, `pagina-metricas.js`); (3) no app da Meta, acrescentar o redirecionamento novo
+(`…/api/instagram/retorno` no endereço `marketing-odisse`); (4) apagar o Worker `universo-odisse` no painel da
+Cloudflare. O KV `UNIVERSO` é o mesmo: nada se perde.

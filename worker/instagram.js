@@ -15,7 +15,7 @@
 const API_IG = 'https://graph.instagram.com/v24.0'; // login do Instagram (token IGAA…, apps antigos)
 const API_FB = 'https://graph.facebook.com/v24.0';  // login unificado (token de usuário do sistema, apps novos)
 const DIALOGO = 'https://www.facebook.com/v24.0/dialog/oauth';
-export const RETORNO = 'https://universo-odisse.reservaprojectbasework.workers.dev/api/instagram/retorno';
+export const RETORNO = 'https://marketing-odisse.reservaprojectbasework.workers.dev/api/instagram/retorno';
 // desde 24/11/2026 o Marketing mora em universo.odisse.com.br/marketing/; o endereço antigo segue aceito (redireciona)
 const VOLTAS = [/^https:\/\/universo\.odisse\.com\.br\/marketing\//, /^https:\/\/marketing\.odisse\.com\.br\//, /^http:\/\/localhost(:\d+)?\//];
 const DIA_MS = 86400000;
