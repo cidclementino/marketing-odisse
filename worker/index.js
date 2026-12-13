@@ -222,7 +222,7 @@ export default {
       }
       if (request.method === 'PUT') {
         const tipo = request.headers.get('Content-Type') || 'image/jpeg';
-        if (!tipo.startsWith('image/')) return erro('só imagens', 415);
+        if (!tipo.startsWith('image/') && tipo !== 'video/mp4') return erro('só imagens e vídeo MP4', 415); // MP4: card animado
         const corpo = await request.arrayBuffer();
         if (corpo.byteLength > MAX_IMG) return erro('imagem grande demais', 413);
         await kv.put(`img:${id}`, corpo, { metadata: { tipo } });
