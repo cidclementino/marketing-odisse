@@ -27,7 +27,7 @@ export const REELS = {
   E4: ['arquitetos', 'Spatial Glitch'], E5: ['arquitetos', 'Materiais'], E6: ['elaia', 'Cortes'],
   E7: ['objetos', 'Unboxing'], E8: ['objetos', 'Compilação de materiais'], E9: ['estudio', 'Pure Edit'], E10: ['estudio', 'Creation Takes'],
 };
-/** Peça do editor (ou arquivo) que atende um formato. O pool guarda `formato` = '3x4' | 'pin'. */
+/** Peça do editor (ou arquivo) que atende um formato. O pool guarda `formato` = '3x4' | '9x16' | 'pin'. */
 export const PECAS = [['3x4', '3:4'], ['pin', '2:3'], ['9x16', '9:16'], ['video', 'Vídeo']];
 export const PECA_DESCRICAO = { '3x4': '3:4 · 1080 × 1440', pin: '2:3 · 1000 × 1500', '9x16': '9:16 · 1080 × 1920', video: 'vídeo' };
 

@@ -613,7 +613,7 @@ async function vincularAutomatico(kv, posts, agora) {
     const pag = await kv.list({ prefix: 'pool:', cursor: cur });
     for (const k of pag.keys) {
       const it = await kv.get(k.name, 'json');
-      if (!it?.pub || it.formato === 'pin' || usadas.has(it.pub) || it.status === 'pronto') continue;
+      if (!it?.pub || (it.formato || '3x4') !== '3x4' || usadas.has(it.pub) || it.status === 'pronto') continue;
       const dia = it.publicadoEm || it.dia;
       if (!dia) continue;
       (porDia[dia] = porDia[dia] || []).push(it.pub);
@@ -629,7 +629,7 @@ async function vincularAutomatico(kv, posts, agora) {
       const id = k.name.slice(7);
       if (usadas.has(id) || comDia.has(id)) continue;
       const r = await kv.get(k.name, 'json');
-      if (r?.formato === 'pin') continue; // pins do Pinterest não são posts do Instagram
+      if ((r?.formato || '3x4') !== '3x4') continue; // pins do Pinterest e stories não são posts do Instagram
       let dia = r?.dataPublicacao;
       if (dia === undefined) dia = (await kv.get(`pub:${id}`, 'json'))?.globais?.dataPublicacao;
       if (dia) (porDia[dia] = porDia[dia] || []).push(id);
