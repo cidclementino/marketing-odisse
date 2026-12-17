@@ -102,6 +102,7 @@ function resumo(pub) {
   return {
     id: pub.id,
     nucleo: pub.nucleo,
+    natureza: pub.natureza || '', // destaque, modelo, conteudo, chamada, anuncio, aviso (filtro do arquivo)
     formato: pub.formato || '3x4',
     titulo: pub.titulo || pub.globais?.projeto || '',
     ncards: pub.cards?.length || 0,
